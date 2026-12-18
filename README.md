@@ -1,5 +1,7 @@
 # osmctl
 
+English · [Kurmancî](README.kmr.md)
+
 **OpenStreetMap from the terminal.** One tool for reading the map, searching it, editing it and contributing back to it.
 
 ```sh
