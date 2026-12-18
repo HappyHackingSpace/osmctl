@@ -3,3 +3,6 @@
 nd = "nd"
 # Sur is the old-city district of Diyarbakır, used in examples.
 Sur = "Sur"
+
+[files]
+extend-exclude = ["README.kmr.md"]
