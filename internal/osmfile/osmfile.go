@@ -53,7 +53,8 @@ func each(ctx context.Context, path string, nodesOnly bool, fn func(osm.Element)
 type Stats struct {
 	Nodes, Ways, Relations int64
 	Bounds                 *osm.Bounds `json:",omitempty"`
-	FirstEdit, LastEdit    time.Time
+	FirstEdit              time.Time   `json:",omitzero"`
+	LastEdit               time.Time   `json:",omitzero"`
 	// Header fields are only present in PBF files.
 	WritingProgram       string    `json:",omitempty"`
 	ReplicationTimestamp time.Time `json:",omitzero"`

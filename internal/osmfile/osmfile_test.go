@@ -3,9 +3,11 @@ package osmfile
 import (
 	"compress/gzip"
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/happyhackingspace/osmctl/internal/osm"
@@ -110,5 +112,15 @@ func TestOpenCompressedAndUnknown(t *testing.T) {
 	}
 	if _, err := Info(ctx, "map.geojson"); err == nil {
 		t.Error("expected an error for an unsupported extension")
+	}
+}
+
+func TestStatsJSONOmitsUnknownEditTimes(t *testing.T) {
+	b, err := json.Marshal(Stats{Nodes: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(b), "Edit") {
+		t.Errorf("a file without timestamps reports edit times: %s", b)
 	}
 }
